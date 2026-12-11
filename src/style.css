@@ -78,3 +78,61 @@
   .tools > .secondary { justify-content: center; }
   .bottom .secondary { font-size: 12px; padding: 8px 9px; }
 }
+
+
+/* Compact phone layout: fit the dashboard and turn the wide data table into readable cards */
+@media (max-width: 800px) {
+  .app main { width: 100%; max-width: 100%; min-width: 0; }
+  .panel, .stats, header { min-width: 0; }
+  .tablewrap { overflow: visible; }
+  table { display: block; width: 100%; min-width: 0; margin: 12px 0; }
+  table thead { display: none; }
+  table tbody { display: grid; gap: 10px; }
+  table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0 12px;
+    padding: 7px 11px;
+    border: 1px solid #293852;
+    border-radius: 11px;
+    background: #0c1525;
+  }
+  table tbody td {
+    display: flex;
+    min-width: 0;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 0;
+    border-bottom: 1px solid #202e43;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: right;
+  }
+  table tbody td::before {
+    flex: 0 0 auto;
+    color: #91a0ba;
+    font-size: 10px;
+    text-align: left;
+  }
+  table tbody td:nth-child(1)::before { content: "Registrasi"; }
+  table tbody td:nth-child(2)::before { content: "Nama WA"; }
+  table tbody td:nth-child(3)::before { content: "Nomor"; }
+  table tbody td:nth-child(4)::before { content: "Status"; }
+  table tbody td:nth-child(5)::before { content: "Device"; }
+  table tbody td:nth-child(6)::before { content: "Berakhir"; }
+  table tbody td:nth-child(7)::before { content: "Aksi"; }
+  table tbody td:nth-child(7) { grid-column: 1 / -1; justify-content: flex-end; }
+  table tbody tr td.empty,
+  table tbody tr td[colspan] { display: block; grid-column: 1 / -1; text-align: center; }
+  table tbody tr td.empty::before,
+  table tbody tr td[colspan]::before { content: none; }
+}
+@media (max-width: 380px) {
+  .app main { padding-left: 9px; padding-right: 9px; }
+  .stats { gap: 8px; }
+  .stat { padding: 10px; }
+  .panel { padding: 11px; }
+  table tbody tr { grid-template-columns: minmax(0, 1fr); }
+  table tbody td:nth-child(7) { grid-column: auto; }
+}
